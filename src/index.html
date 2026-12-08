@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -313,8 +312,13 @@ async function procesar() {
         });
 
         if (!respuesta.ok) {
-            const error = await respuesta.json();
-            throw new Error(error.detail || "Error procesando los archivos.");
+            const textoError = await respuesta.text();
+            let detalle = textoError;
+            try {
+                const jsonError = JSON.parse(textoError);
+                detalle = jsonError.detail || textoError;
+            } catch (_) {}
+            throw new Error(`HTTP ${respuesta.status}: ${detalle.slice(0, 220)}`);
         }
 
         const archivo = await respuesta.blob();
