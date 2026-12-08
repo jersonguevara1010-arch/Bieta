@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cruce Power BI vs ETA</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f5fa;
+    color: #17243a;
+    min-height: 100vh;
+}
+
+header {
+    background: #101d35;
+    color: white;
+    padding: 23px 7%;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #39b5f5;
+}
+
+header p {
+    color: #aabbd2;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+main {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.titulo {
+    margin-bottom: 25px;
+}
+
+.titulo h1 {
+    font-size: 29px;
+    margin-bottom: 9px;
+}
+
+.titulo p {
+    color: #728097;
+}
+
+.panel {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #17243a0c;
+}
+
+.archivos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.carga {
+    border: 2px dashed #ccd6e4;
+    border-radius: 12px;
+    padding: 27px;
+    text-align: center;
+    transition: .2s;
+}
+
+.carga:hover {
+    border-color: #1689d4;
+    background: #f7fbff;
+}
+
+.icono {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.carga h3 {
+    margin-bottom: 8px;
+}
+
+.carga p {
+    font-size: 13px;
+    color: #7d8ba0;
+    margin-bottom: 18px;
+}
+
+input[type="file"] {
+    width: 100%;
+    font-size: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: #087b4d;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #05623d;
+}
+
+button:disabled {
+    background: #9aa9b8;
+    cursor: wait;
+}
+
+.resultado {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 9px;
+    background: #eaf8f0;
+    color: #12633c;
+}
+
+.error {
+    background: #fff0f0;
+    color: #a32b2b;
+}
+
+.proceso {
+    margin-top: 18px;
+    color: #63748a;
+    font-size: 13px;
+    text-align: center;
+}
+
+.pasos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.paso {
+    background: #f4f7fb;
+    padding: 17px;
+    text-align: center;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.paso strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+footer {
+    text-align: center;
+    color: #8a96a7;
+    padding: 30px;
+    font-size: 12px;
+}
+
+@media(max-width:700px) {
+    .archivos {
+        grid-template-columns: 1fr;
+    }
+
+    .pasos {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        CRUCE <span>POWER BI</span> VS ETA
+    </div>
+    <p>Sistema de cruce y actualización de órdenes de trabajo</p>
+</header>
+
+<main>
+
+    <div class="titulo">
+        <h1>Panel de procesamiento</h1>
+        <p>Carga tus archivos Excel para realizar el cruce automático.</p>
+    </div>
+
+    <section class="panel">
+
+        <div class="archivos">
+
+            <div class="carga">
+                <div class="icono">📊</div>
+                <h3>Excel Power BI</h3>
+                <p>Selecciona el reporte descargado de Power BI.</p>
+
+                <input
+                    type="file"
+                    id="powerbi"
+                    accept=".xlsx"
+                >
+            </div>
+
+            <div class="carga">
+                <div class="icono">📋</div>
+                <h3>Excel ETA</h3>
+                <p>Selecciona el reporte de órdenes de ETA.</p>
+
+                <input
+                    type="file"
+                    id="eta"
+                    accept=".xlsx"
+                >
+            </div>
+
+        </div>
+
+        <button id="procesar" onclick="procesar()">
+            PROCESAR Y CRUZAR ÓRDENES
+        </button>
+
+        <div class="proceso" id="mensaje">
+            Esperando archivos...
+        </div>
+
+        <div class="resultado" id="resultado"></div>
+
+        <div class="pasos">
+
+            <div class="paso">
+                <strong>01. MATCH</strong>
+                Cruce por número de orden.
+            </div>
+
+            <div class="paso">
+                <strong>02. ACTUALIZAR</strong>
+                Status, contrata y zona.
+            </div>
+
+            <div class="paso">
+                <strong>03. DESCARGAR</strong>
+                Excel actualizado.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Cruce Power BI vs ETA | Sistema de procesamiento de órdenes
+</footer>
+
+<script>
+
+async function procesar() {
+
+    const powerbi = document.getElementById("powerbi").files[0];
+    const eta = document.getElementById("eta").files[0];
+
+    const boton = document.getElementById("procesar");
+    const mensaje = document.getElementById("mensaje");
+    const resultado = document.getElementById("resultado");
+
+    resultado.style.display = "none";
+    resultado.className = "resultado";
+
+    if (!powerbi || !eta) {
+        alert("Debes seleccionar los dos archivos Excel.");
+        return;
+    }
+
+    const datos = new FormData();
+
+    datos.append("powerbi_file", powerbi);
+    datos.append("eta_file", eta);
+
+    boton.disabled = true;
+    boton.textContent = "PROCESANDO...";
+    mensaje.textContent = "Realizando cruce de órdenes. Espera un momento...";
+
+    try {
+
+        const respuesta = await fetch("/procesar", {
+            method: "POST",
+            body: datos
+        });
+
+        if (!respuesta.ok) {
+            const error = await respuesta.json();
+            throw new Error(error.detail || "Error procesando los archivos.");
+        }
+
+        const archivo = await respuesta.blob();
+
+        const coincidencias = respuesta.headers.get("X-Matches");
+        const totalEta = respuesta.headers.get("X-Eta-Orders");
+
+        const url = window.URL.createObjectURL(archivo);
+
+        const enlace = document.createElement("a");
+        enlace.href = url;
+        enlace.download = "PowerBI_actualizado.xlsx";
+
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+
+        window.URL.revokeObjectURL(url);
+
+        resultado.style.display = "block";
+
+        resultado.innerHTML = `
+            <h3>¡Proceso completado!</h3>
+            <p>Órdenes encontradas: <strong>${coincidencias}</strong></p>
+            <p>Órdenes disponibles en ETA: <strong>${totalEta}</strong></p>
+            <p>Se agregaron las columnas status, contrata y zona.</p>
+            <br>
+            <strong>Tu Excel actualizado se ha descargado.</strong>
+        `;
+
+        mensaje.textContent = "Proceso finalizado correctamente.";
+
+    } catch (error) {
+
+        resultado.style.display = "block";
+        resultado.className = "resultado error";
+        resultado.innerHTML = `<strong>Error:</strong> ${error.message}`;
+
+        mensaje.textContent = "No se pudo completar el proceso.";
+
+    } finally {
+
+        boton.disabled = false;
+        boton.textContent = "PROCESAR Y CRUZAR ÓRDENES";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
