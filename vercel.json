@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/Bietapro" }
+    { "source": "/(.*)", "destination": "/$1" }
   ]
 }
